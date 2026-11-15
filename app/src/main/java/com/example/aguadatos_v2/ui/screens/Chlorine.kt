@@ -44,16 +44,6 @@ import kotlin.math.roundToInt
 *  - only allows digits and decimal points typed
 * */
 
-data class ChlorineSubmission(
-    val sliderPos: Float,
-    val newSliderPos: Float,
-    val waterInflow: String,
-    val startVolume: String,
-    val endVolume: String,
-    val timeElapsed: String,
-    val sliderPosOverDose: Float,
-    val chemFlowRate: String
-)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 public fun Chlorine(

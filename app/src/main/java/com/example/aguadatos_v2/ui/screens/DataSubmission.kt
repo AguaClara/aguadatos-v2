@@ -153,7 +153,59 @@ data class ColorSubmission (
 
 }
 
-// need tank volumes, color, coagulant, chlorine
+data class CoagulantSubmission(
+    override val date: String,
+    val chemicalType: String,
+    val sliderPosition: String,
+    val inflowRate: String,
+    val startVolume: String,
+    val endVolume: String,
+    val timeElapsed: String,
+    val chemicalDose: String,
+    val chemicalFlowRate: String
+) : DataSubmission {
+    override val screenTitle = R.string.coagulant_dosage_caps
+    override val displayRows: List<DisplayRow>
+        get() = listOf(
+            DisplayRow(R.string.color, chemicalType),
+            DisplayRow(R.string.color, sliderPosition),
+            DisplayRow(R.string.color, inflowRate, "L/s"),
+            DisplayRow(R.string.color, startVolume, "L"),
+            DisplayRow(R.string.color, endVolume, "L"),
+            DisplayRow(R.string.color, timeElapsed, "s"),
+
+            // TODO: double check these units
+            DisplayRow(R.string.color, chemicalDose, "mg/L"),
+            DisplayRow(R.string.color, chemicalFlowRate, "mL/s"),
+        )
+}
+
+data class ChlorineSubmission(
+    override val date: String,
+    val chemicalType: String,
+    val sliderPosition: String,
+    val inflowRate: String,
+    val startVolume: String,
+    val endVolume: String,
+    val timeElapsed: String,
+    val chemicalDose: String,
+    val chemicalFlowRate: String
+) : DataSubmission {
+    override val screenTitle = R.string.chlorine_dosage_caps
+    override val displayRows: List<DisplayRow>
+        get() = listOf(
+            DisplayRow(R.string.color, chemicalType),
+            DisplayRow(R.string.color, sliderPosition),
+            DisplayRow(R.string.color, inflowRate, "L/s"),
+            DisplayRow(R.string.color, startVolume, "L"),
+            DisplayRow(R.string.color, endVolume, "L"),
+            DisplayRow(R.string.color, timeElapsed, "s"),
+
+            // TODO: double check these units
+            DisplayRow(R.string.color, chemicalDose, "mg/L"),
+            DisplayRow(R.string.color, chemicalFlowRate, "mL/s"),
+        )
+}
 
 /**
  * ConfirmScreen displays a confirmation page where the user is asked to confirm

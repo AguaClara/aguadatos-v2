@@ -56,19 +56,6 @@ import kotlinx.coroutines.launch
 * tried to finish this screen as well, but since internship ends, I dont have time (double check with patrick for what to do)
 * */
 
-
-data class CoagulantSubmission(
-    val date: String,
-    val chemicalType: String,
-    val sliderPosition: Float,
-    val inflowRate: String,
-    val startVolume: String,
-    val endVolume: String,
-    val timeElapsed: String,
-    val chemicalDose: String,
-    val chemicalFlowRate: String
-) : Serializable
-
 /*
 If this code is ever uncommented, a data view model is needed
 
