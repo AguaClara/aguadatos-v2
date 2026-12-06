@@ -2,8 +2,6 @@ package com.example.aguadatos_v2
 
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
-import android.util.Log.i
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,7 +9,6 @@ import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
@@ -23,7 +20,6 @@ import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.composable
-import com.example.aguadatos_v2.data.CoagulantRecord
 import com.example.aguadatos_v2.ui.screens.WelcomePage
 import com.example.aguadatos_v2.ui.screens.Chlorine
 import com.example.aguadatos_v2.ui.screens.ClarifiedSubmission
@@ -39,7 +35,6 @@ import com.example.aguadatos_v2.ui.screens.DataSubmission
 import com.example.aguadatos_v2.ui.screens.EditCoagulant
 import com.example.aguadatos_v2.ui.screens.FilteredSubmission
 import com.example.aguadatos_v2.ui.screens.FilteredWater
-import com.example.aguadatos_v2.ui.screens.FlowSubmission
 import com.example.aguadatos_v2.ui.screens.Graph
 import com.example.aguadatos_v2.ui.screens.HomeScreen
 import com.example.aguadatos_v2.ui.screens.LoginPage
@@ -54,25 +49,10 @@ import com.example.aguadatos_v2.ui.screens.SignUp
 import com.example.aguadatos_v2.ui.screens.SubmittedConfirmScreen
 import com.example.aguadatos_v2.ui.screens.TankVolumes
 import com.example.aguadatos_v2.ui.screens.VerificationCode
-import com.example.aguadatos_v2.ui.screens.WelcomePage
 import com.example.aguadatos_v2.ui.viewmodel.RecordViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavController
-import androidx.navigation.NavType
-import androidx.navigation.navArgument
-import com.example.aguadatos_v2.ui.screens.ClarifiedSubmission
-import com.example.aguadatos_v2.ui.screens.DataSubmission
-import com.example.aguadatos_v2.ui.screens.FilteredSubmission
-import com.example.aguadatos_v2.ui.screens.Graph
-
-import com.example.aguadatos_v2.ui.screens.RawWaterSubmission
 import com.example.aguadatos_v2.ui.viewmodels.AuthViewModel
 import com.example.aguadatos_v2.ui.viewmodels.DataViewModel
-import com.example.aguadatos_v2.ui.viewmodel.RecordViewModel
 import com.example.aguadatos_v2.ui.viewmodels.UserSession
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -384,7 +364,7 @@ class MainActivity : ComponentActivity() {
               CoagulantConfirmScreen(
                 date = submission.date,
                 chemicalType = submission.chemicalType,
-                sliderPosition = submission.sliderPosition,
+                sliderPosition = submission.sliderPosition.toFloat(),
                 inflowRate = submission.inflowRate,
                 startVolume = submission.startVolume,
                 endVolume = submission.endVolume,
@@ -423,7 +403,7 @@ class MainActivity : ComponentActivity() {
             if (submission != null) {
               LaunchedEffect(Unit) {
                 recordViewModel.saveCoagulant(
-                  sliderPosition = submission.sliderPosition,
+                  sliderPosition = submission.sliderPosition.toFloat(),
                   newSliderPos = 0f,
                   inflowRate = submission.inflowRate,
                   startVolume = submission.startVolume,
@@ -437,7 +417,7 @@ class MainActivity : ComponentActivity() {
                 date = submission.date,
                 time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")),
                 chemicalType = submission.chemicalType,
-                sliderPosition = submission.sliderPosition,
+                sliderPosition = submission.sliderPosition.toFloat(),
                 inflowRate = submission.inflowRate,
                 startVolume = submission.startVolume,
                 endVolume = submission.endVolume,
