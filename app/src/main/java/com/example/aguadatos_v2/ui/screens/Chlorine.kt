@@ -35,6 +35,7 @@ import androidx.compose.ui.text.googlefonts.GoogleFont
 import com.example.aguadatos_v2.ui.viewmodels.DataViewModel
 import com.example.aguadatos_v2.ui.viewmodels.UserSession
 import kotlinx.coroutines.delay
+import java.time.LocalDate
 import kotlin.math.roundToInt
 
 /*
@@ -711,14 +712,15 @@ public fun Chlorine(
             Button(
                 onClick = {
                     onSubmitClick(ChlorineSubmission(
-                        sliderPos = sliderPos,
-                        newSliderPos = newSliderPos,
-                        waterInflow = waterInflow,
+                        date = LocalDate.now().toString(),
+                        chemicalType = "PAC",
+                        sliderPosition = sliderPos.toString(),
+                        inflowRate = waterInflow,
                         startVolume = startVolume,
                         endVolume = endVolume,
                         timeElapsed = timeElapsed,
-                        sliderPosOverDose = sliderPosOverDose,
-                        chemFlowRate = chemFlowRate
+                        chemicalDose = targetChlorineDose,
+                        chemicalFlowRate = chemFlowRate,
                     ))
 
                     dataViewModel.submitChlorineDosageEntry(

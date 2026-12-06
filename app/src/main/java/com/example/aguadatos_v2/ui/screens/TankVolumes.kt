@@ -49,12 +49,13 @@ import com.example.aguadatos_v2.data.RawWaterRecord
 import com.example.aguadatos_v2.ui.components.BottomNavigationBar
 import com.example.aguadatos_v2.ui.viewmodels.DataViewModel
 import com.example.aguadatos_v2.ui.viewmodels.UserSession
+import java.time.LocalDate
 
 @Composable
 public fun TankVolumes(
     dataViewModel : DataViewModel,
     onBackClick: () -> Unit,
-    onSubmitClick: () -> Unit,
+    onSubmitClick: (TankVolumesSubmission) -> Unit,
     onHomeClick: () -> Unit,
     onRecordsClick: () -> Unit,
     onGraphsClick: () -> Unit,
@@ -309,20 +310,25 @@ public fun TankVolumes(
                 Button(
                     onClick = {
 
-                        // TODO make a tank volumes submission for local storage
-                        val coagTank1 = coagulantTank1.toFloat()
-                        val coagTank2 = coagulantTank2.toFloat()
-                        val chlorTank1 = chlorineTank1.toFloat()
-                        val chlorTank2 = chlorineTank2.toFloat()
+
+                        onSubmitClick (TankVolumesSubmission(
+                            date = LocalDate.now().toString(),
+                            coagulantTank1 = coagulantTank1,
+                            coagulantTank2 = coagulantTank2,
+                            chlorineTank1 = chlorineTank1,
+                            chlorineTank2 = chlorineTank2
+                        ))
+
+
 
                         //submit to server
                         dataViewModel.submitTankVolumesEntry(
                             plantID = UserSession.getPlantID(),
                             operatorID = UserSession.getOperatorID(),
-                            coagulantTank1 = coagTank1,
-                            coagulantTank2 = coagTank2,
-                            chlorineTank1 = chlorTank1,
-                            chlorineTank2 = chlorTank2,
+                            coagulantTank1 = coagulantTank1.toFloat(),
+                            coagulantTank2 = coagulantTank2.toFloat(),
+                            chlorineTank1 = chlorineTank1.toFloat(),
+                            chlorineTank2 = chlorineTank2.toFloat(),
                             notes = "Test entry",
                             onSuccess = {
                                 Log.d(

@@ -41,12 +41,13 @@ import com.example.aguadatos_v2.R
 import com.example.aguadatos_v2.ui.components.BottomNavigationBar
 import com.example.aguadatos_v2.ui.viewmodels.DataViewModel
 import com.example.aguadatos_v2.ui.viewmodels.UserSession
+import java.time.LocalDate
 
 @Composable
 public fun Color(
     dataViewModel: DataViewModel,
     onBackClick: () -> Unit,
-    onSubmitClick: () -> Unit,
+    onSubmitClick: (ColorSubmission) -> Unit,
     onHomeClick: () -> Unit,
     onRecordsClick: () -> Unit,
     onGraphsClick: () -> Unit,
@@ -165,7 +166,10 @@ public fun Color(
             Button(
                 onClick = {
                     val colorVal = color.toFloat()
-                    onSubmitClick()
+                    onSubmitClick(ColorSubmission(
+                        date = LocalDate.now().toString(),
+                        color,
+                    ))
                     dataViewModel.submitColorEntry(
                         plantID = UserSession.getPlantID(),
                         operatorID = UserSession.getOperatorID(),

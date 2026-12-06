@@ -27,6 +27,7 @@ import com.example.aguadatos_v2.ui.components.BottomNavigationBar
 import com.example.aguadatos_v2.ui.components.BottomNavButton
 import com.example.aguadatos_v2.ui.viewmodels.DataViewModel
 import com.example.aguadatos_v2.ui.viewmodels.UserSession
+import java.time.LocalDate
 
 /*
 * Plant flow composable:
@@ -39,7 +40,7 @@ import com.example.aguadatos_v2.ui.viewmodels.UserSession
 public fun PlantFlow(
     dataViewModel: DataViewModel,
     onBackClick: () -> Unit,
-    onSubmitClick: () -> Unit,
+    onSubmitClick: (PlantFlowSubmission) -> Unit,
     onHomeClick: () -> Unit,
     onRecordsClick: () -> Unit,
     onGraphsClick: () -> Unit,
@@ -159,6 +160,13 @@ public fun PlantFlow(
             Button(
                 onClick = {
                     val plantFlow = plantFlow.toFloat()
+
+                    onSubmitClick(
+                        PlantFlowSubmission(
+                            date = LocalDate.now().toString(),
+                            inflowRate = plantFlow.toString()
+                        )
+                    )
 
                     // submit to server
                     dataViewModel.submitInflowEntry(

@@ -48,7 +48,6 @@ import androidx.navigation.navArgument
 import com.example.aguadatos_v2.ui.screens.ClarifiedSubmission
 import com.example.aguadatos_v2.ui.screens.DataSubmission
 import com.example.aguadatos_v2.ui.screens.FilteredSubmission
-import com.example.aguadatos_v2.ui.screens.FlowSubmission
 import com.example.aguadatos_v2.ui.screens.Graph
 
 import com.example.aguadatos_v2.ui.screens.RawWaterSubmission
@@ -196,17 +195,8 @@ class MainActivity : ComponentActivity() {
             Chlorine(
               onBackClick = { navController.popBackStack() },
               onSubmitClick = { submission ->
-                recordViewModel.saveChlorine(
-                  sliderPos = submission.sliderPos,
-                  newSliderPos = submission.newSliderPos,
-                  waterInflow = submission.waterInflow,
-                  startVolume = submission.startVolume,
-                  endVolume = submission.endVolume,
-                  timeElapsed = submission.timeElapsed,
-                  sliderPosOverDose = submission.sliderPosOverDose,
-                  chemFlowRate = submission.chemFlowRate
-                )
-                navController.popBackStack()
+                navController.stashSubmission("chlorineSubmission", submission)
+                navController.navigate("confirmation/chlorineSubmission")
               },
               onHomeClick = { navController.navigate("home") },
               onRecordsClick = { navController.navigate("records") },
@@ -236,7 +226,10 @@ class MainActivity : ComponentActivity() {
           composable("color") {
             Color(
               onBackClick = { navController.popBackStack() },
-              onSubmitClick = {},
+              onSubmitClick = {submission ->
+                navController.stashSubmission("colorSubmission", submission)
+                navController.navigate("confirmation/colorSubmission")
+                              },
               onHomeClick = { navController.navigate("home") },
               onRecordsClick = { navController.navigate("records") },
               onGraphsClick = { navController.navigate("graphs") },
@@ -249,7 +242,10 @@ class MainActivity : ComponentActivity() {
           composable("tank_volumes") {
             TankVolumes(
                 onBackClick = { navController.popBackStack() },
-                onSubmitClick = {},
+                onSubmitClick = {submission ->
+                  navController.stashSubmission("tankSubmission", submission)
+                  navController.navigate("confirmation/tankSubmission")
+                },
                 onHomeClick = { navController.navigate("home") },
                 onRecordsClick = { navController.navigate("records") },
                 onGraphsClick = { navController.navigate("graphs") },
@@ -279,7 +275,10 @@ class MainActivity : ComponentActivity() {
           composable("plant_flow"){
             PlantFlow(
                 onBackClick = { navController.popBackStack() },
-                onSubmitClick = {},
+                onSubmitClick = {submission ->
+                  navController.stashSubmission("flowSubmission", submission)
+                  navController.navigate("confirmation/flowSubmission")
+                                },
                 onHomeClick = { navController.navigate("home") },
                 onRecordsClick = { navController.navigate("records") },
                 onGraphsClick = { navController.navigate("graphs") },
@@ -310,10 +309,9 @@ class MainActivity : ComponentActivity() {
             Coagulant(
               onBackClick = {navController.popBackStack()},
               onSubmitClick = { submission ->
-                navController.currentBackStackEntry
-                  ?.savedStateHandle
-                  ?.set("coagulantSubmission", submission)
-                navController.navigate("confirmation") },
+                navController.stashSubmission("coagulantSubmission", submission)
+                navController.navigate("confirmation/coagulantSubmission")
+                              },
               onHomeClick = {navController.navigate("home")},
               onRecordsClick = {navController.navigate("records")},
               onGraphsClick = { navController.navigate("graphs") },
@@ -335,7 +333,7 @@ class MainActivity : ComponentActivity() {
               ConfirmScreen(
                 date = submission.date,
                 chemicalType = submission.chemicalType,
-                sliderPosition = submission.sliderPosition,
+                sliderPosition = submission.sliderPosition.toFloat(),
                 inflowRate = submission.inflowRate,
                 startVolume = submission.startVolume,
                 endVolume = submission.endVolume,
@@ -374,7 +372,7 @@ class MainActivity : ComponentActivity() {
             if (submission != null) {
               LaunchedEffect(Unit) {
                 recordViewModel.saveCoagulant(
-                  sliderPosition = submission.sliderPosition,
+                  sliderPosition = submission.sliderPosition.toFloat(),
                   newSliderPos = 0f,
                   inflowRate = submission.inflowRate,
                   startVolume = submission.startVolume,
@@ -388,7 +386,7 @@ class MainActivity : ComponentActivity() {
                 date = submission.date,
                 time = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm")),
                 chemicalType = submission.chemicalType,
-                sliderPosition = submission.sliderPosition,
+                sliderPosition = submission.sliderPosition.toFloat(),
                 inflowRate = submission.inflowRate,
                 startVolume = submission.startVolume,
                 endVolume = submission.endVolume,

@@ -759,19 +759,17 @@ public fun Coagulant(
 
             Button(
                 onClick = {
-                    val submission = CoagulantSubmission(
+                    onSubmitClick(CoagulantSubmission(
                         date = LocalDate.now().toString(),
                         chemicalType = "PAC",
-                        sliderPosition = sliderPos,
+                        sliderPosition = sliderPos.toString(),
                         inflowRate = waterInflow,
                         startVolume = startVolume,
                         endVolume = endVolume,
                         timeElapsed = timeElapsed,
                         chemicalDose = targetChemDose,
                         chemicalFlowRate = chemFlowRate,
-                    )
-
-                    onSubmitClick(submission)
+                    ))
 
                     // submit to database
                     dataViewModel.submitCoagulantDosageEntry(

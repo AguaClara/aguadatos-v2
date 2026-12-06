@@ -112,7 +112,7 @@ data class ClarifiedSubmission(
     fun toRecord() = ClarifiedWaterRecord(clarifiedWater = turbidity)
 }
 
-data class FlowSubmission (
+data class PlantFlowSubmission (
     override val date: String,
     val inflowRate: String
 ) : DataSubmission {
