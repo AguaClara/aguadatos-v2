@@ -54,6 +54,23 @@ import com.example.aguadatos_v2.ui.screens.SignUp
 import com.example.aguadatos_v2.ui.screens.SubmittedConfirmScreen
 import com.example.aguadatos_v2.ui.screens.TankVolumes
 import com.example.aguadatos_v2.ui.screens.VerificationCode
+import com.example.aguadatos_v2.ui.screens.WelcomePage
+import com.example.aguadatos_v2.ui.viewmodel.RecordViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.example.aguadatos_v2.ui.screens.ClarifiedSubmission
+import com.example.aguadatos_v2.ui.screens.DataSubmission
+import com.example.aguadatos_v2.ui.screens.FilteredSubmission
+import com.example.aguadatos_v2.ui.screens.FlowSubmission
+import com.example.aguadatos_v2.ui.screens.Graph
+
+import com.example.aguadatos_v2.ui.screens.RawWaterSubmission
 import com.example.aguadatos_v2.ui.viewmodels.AuthViewModel
 import com.example.aguadatos_v2.ui.viewmodels.DataViewModel
 import com.example.aguadatos_v2.ui.viewmodel.RecordViewModel
@@ -215,7 +232,10 @@ class MainActivity : ComponentActivity() {
 
           //graphs route
           composable(route = "graphs"){
+            val viewModel: RecordViewModel = viewModel()
+            val graphData by viewModel.graphData.collectAsState()
             Graph(
+              graphData = graphData,
               onBackClick = {navController.popBackStack()},
               onHomeClick = {navController.navigate("home")},
               onRecordsClick = {navController.navigate("records")},

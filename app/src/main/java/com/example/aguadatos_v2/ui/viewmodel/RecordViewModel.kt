@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 
 class RecordViewModel(application: Application) : AndroidViewModel(application) {
     private val amplifyService: AmplifyService = AguaDatosAmplify
@@ -24,6 +25,15 @@ class RecordViewModel(application: Application) : AndroidViewModel(application) 
     private val _cloudRecordsError = MutableStateFlow<String?>(null)
     val cloudRecordsError: StateFlow<String?> = _cloudRecordsError.asStateFlow()
     private val dao = AppDatabase.getDatabase(application).recordDao()
+
+    // TODO: Remove before shipping 
+    init {
+        viewModelScope.launch {
+            if (dao.countCoagulant() == 0) {
+                dao.insertAllCoagulant(DummyCoagulantData.records)
+            }
+        }
+    }
     val coagulantRecords = dao.getAllCoagulant()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val chlorineRecords = dao.getAllChlorine()
@@ -40,6 +50,30 @@ class RecordViewModel(application: Application) : AndroidViewModel(application) 
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
     val tankVolumesRecords = dao.getAllTankVolumes()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    val graphData = combine(
+        coagulantRecords, chlorineRecords, rawWaterRecords,
+        filteredWaterRecords, clarifiedWaterRecords
+    ) { coag, chlor, raw, filtered, clarified ->
+        mapOf(
+            "Coag. Dose" to coag.sortedBy { it.timestamp }.mapNotNull { r ->
+                r.chemFlowRate.toFloatOrNull()?.let { GraphPoint(r.timestamp, it) }
+            },
+            "Chlorine Dose" to chlor.sortedBy { it.timestamp }.mapNotNull { r ->
+                r.chemFlowRate.toFloatOrNull()?.let { GraphPoint(r.timestamp, it) }
+            },
+            "Raw Water" to raw.sortedBy { it.timestamp }.mapNotNull { r ->
+                r.rawWater.toFloatOrNull()?.let { GraphPoint(r.timestamp, it) }
+            },
+            "Filter Turbid." to filtered.sortedBy { it.timestamp }.mapNotNull { r ->
+                r.filteredWater.toFloatOrNull()?.let { GraphPoint(r.timestamp, it) }
+            },
+            "Clarified Turbid." to clarified.sortedBy { it.timestamp }.mapNotNull { r ->
+                r.clarifiedWater.toFloatOrNull()?.let { GraphPoint(r.timestamp, it) }
+            },
+            // "Plant Flow": decide which record/field feeds this
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyMap())
     fun saveCoagulant(
         sliderPosition: Float,
         newSliderPos: Float,

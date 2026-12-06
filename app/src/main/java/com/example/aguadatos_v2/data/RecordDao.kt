@@ -20,6 +20,11 @@ interface RecordDao {
     // Updates an existing Coagulant Dosage entry.
     @Update
     suspend fun updateCoagulant(record: CoagulantRecord)
+    @Insert
+    suspend fun insertAllCoagulant(records: List<CoagulantRecord>)
+
+    @Query("SELECT COUNT(*) FROM coagulant_records")
+    suspend fun countCoagulant(): Int
 
     // Returns all Coagulant Dosage entries, ordered by timestamp in descending order.
     @Query("SELECT * FROM coagulant_records ORDER BY timestamp DESC")

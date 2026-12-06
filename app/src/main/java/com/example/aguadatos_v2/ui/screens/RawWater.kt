@@ -29,6 +29,11 @@ import com.example.aguadatos_v2.ui.components.BottomNavigationBar
 import com.example.aguadatos_v2.ui.components.BottomNavButton
 import com.example.aguadatos_v2.ui.viewmodels.AuthViewModel
 import com.example.aguadatos_v2.ui.viewmodel.RecordViewModel
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import com.amplifyframework.core.model.temporal.Temporal
+
 import com.example.aguadatos_v2.ui.viewmodels.DataViewModel
 import com.example.aguadatos_v2.ui.viewmodels.UserSession
 import java.time.LocalDate
@@ -200,6 +205,17 @@ public fun RawWater(
                         onError = { error ->
                             Log.e("RawWater", "Submit Failed: $error")
                         }
+                    )
+
+                    // Test database query
+                    dataViewModel.testGetRawEntries(
+                        plantID = UserSession.getPlantID(),
+                        startDate = Temporal.DateTime(
+                            LocalDate.now()
+                                .minusDays(30)
+                                .atStartOfDay(ZoneId.systemDefault())
+                                .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                        )
                     )
                 },
                 colors = ButtonDefaults.buttonColors(
