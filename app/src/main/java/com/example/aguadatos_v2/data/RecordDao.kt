@@ -17,6 +17,12 @@ interface RecordDao {
     @Insert
     suspend fun insertCoagulant(record: CoagulantRecord)
 
+    @Insert
+    suspend fun insertAllCoagulant(records: List<CoagulantRecord>)
+
+    @Query("SELECT COUNT(*) FROM coagulant_records")
+    suspend fun countCoagulant(): Int
+
     // Returns all Coagulant Dosage entries, ordered by timestamp in descending order.
     @Query("SELECT * FROM coagulant_records ORDER BY timestamp DESC")
     fun getAllCoagulant(): Flow<List<CoagulantRecord>>

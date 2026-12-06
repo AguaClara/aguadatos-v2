@@ -41,6 +41,8 @@ import com.example.aguadatos_v2.ui.screens.WelcomePage
 import com.example.aguadatos_v2.ui.viewmodel.RecordViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavType
@@ -184,7 +186,10 @@ class MainActivity : ComponentActivity() {
 
           //graphs route
           composable(route = "graphs"){
+            val viewModel: RecordViewModel = viewModel()
+            val graphData by viewModel.graphData.collectAsState()
             Graph(
+              graphData = graphData,
               onBackClick = {navController.popBackStack()},
               onHomeClick = {navController.navigate("home")},
               onRecordsClick = {navController.navigate("records")},
