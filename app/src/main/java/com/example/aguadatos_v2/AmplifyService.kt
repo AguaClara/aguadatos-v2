@@ -40,6 +40,11 @@ interface AmplifyService {
     onError: (String) -> Unit
   )
 
+  fun getRawEntries(
+    onSuccess: (List<RawEntry>) -> Unit,
+    onError: (String) -> Unit
+  )
+
   fun submitCoagulantDosage(
     plantID: String,
     operatorID: String,
@@ -125,10 +130,10 @@ object AguaDatosAmplify : AmplifyService {
       Amplify.addPlugin(AWSCognitoAuthPlugin())
       Amplify.configure(context)
 
-      Amplify.Auth.fetchAuthSession(
-        { result -> Log.i("Auth", "Logged in: ${result.isSignedIn}") },
-        { error -> Log.e("Auth", "Session error", error) }
-      )
+//      Amplify.Auth.fetchAuthSession(
+//        { result -> Log.i("Auth", "Logged in: ${result.isSignedIn}") },
+//        { error -> Log.e("Auth", "Session error", error) }
+//      )
       Log.i("AguaDatosv2Amplify", "Initialized Amplify project [AguaDatosv2]")
 
     } catch (error: AmplifyException) {
@@ -218,11 +223,6 @@ object AguaDatosAmplify : AmplifyService {
     )
     Log.d("AmplifyService", "Amplify.API.mutate() returned")
   }
-
-
-
-
-
 
   // TODO: all the following depend on the AWS console I believe
   // -Anthony Querbach 10/25/2026
