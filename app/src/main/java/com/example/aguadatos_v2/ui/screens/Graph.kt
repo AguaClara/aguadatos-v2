@@ -75,6 +75,15 @@ fun Graph (
         "Clarified Turbid."
     )
 
+    val units = mapOf(
+        "Plant Flow" to "L/s",
+        "Raw Water" to "NTU",
+        "Coag. Dose" to "mg/L",
+        "Chlorine Dose" to "mg/L",
+        "Filter Turbid." to "NTU",
+        "Clarified Turbid." to "NTU"
+    )
+
     // stores clicked buttons
     val clickedButtons = remember { mutableStateListOf<String>() }
 
@@ -205,6 +214,7 @@ fun Graph (
                     val label = clickedButtons[index]
                     DataGraph(
                         text = label,
+                        unit = units[label] ?: "",
                         points = graphData[label].orEmpty(),
                         modifier = Modifier.fillMaxWidth()
                     )

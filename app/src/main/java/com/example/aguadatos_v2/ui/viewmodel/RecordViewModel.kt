@@ -13,12 +13,24 @@ class RecordViewModel(application: Application) : AndroidViewModel(application) 
 
     private val dao = AppDatabase.getDatabase(application).recordDao()
 
+    val graphUnits = mapOf(
+        "Coag. Dose" to "mL/min",
+        "Chlorine Dose" to "mL/min",
+        "Raw Water" to "NTU",
+        "Filter Turbid." to "NTU",
+        "Clarified Turbid." to "NTU"
+    )
+
     // TODO: Remove before shipping 
     init {
         viewModelScope.launch {
             if (dao.countCoagulant() == 0) {
                 dao.insertAllCoagulant(DummyCoagulantData.records)
             }
+            if (dao.countChlorine() == 0) dao.insertAllChlorine(DummyChlorineData.records)
+            if (dao.countRawWater() == 0) dao.insertAllRawWater(DummyRawWaterData.records)
+            if (dao.countFilteredWater() == 0) dao.insertAllFilteredWater(DummyFilteredWaterData.records)
+            if (dao.countClarifiedWater() == 0) dao.insertAllClarifiedWater(DummyClarifiedWaterData.records)
         }
     }
     val coagulantRecords = dao.getAllCoagulant()

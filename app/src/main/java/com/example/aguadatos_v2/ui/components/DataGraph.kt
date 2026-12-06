@@ -19,6 +19,7 @@ import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
 import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
 import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
 import com.patrykandpatrick.vico.core.cartesian.data.lineSeries
+import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -28,7 +29,8 @@ import androidx.compose.ui.graphics.Color
 fun DataGraph(
     text: String,
     points: List<GraphPoint>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    unit: String = ""
 ) {
     val modelProducer = remember { CartesianChartModelProducer() }
 
@@ -46,19 +48,28 @@ fun DataGraph(
     }
 
     val dateFormat = remember { SimpleDateFormat("MMM d, HH:mm", Locale.getDefault()) }
+    val startFormatter = remember(unit) {
+        CartesianValueFormatter { _, value, _ ->
+            val number = "%.1f".format(value)
+            if (unit.isBlank()) number else "$number $unit"
+        }
+    }
 
-    Card(modifier = modifier.padding(horizontal = 16.dp,
-        ),
+
+    Card(modifier = modifier.padding(horizontal = 16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White)) {
         Column(Modifier.padding(12.dp)) {
-            Text(text, fontWeight = FontWeight.Bold)
+            Text(
+                text = if (unit.isBlank()) text else "$text ($unit)",
+                fontWeight = FontWeight.Bold
+            )
             if (points.isEmpty()) {
                 Text("No data yet")
             } else {
                 CartesianChartHost(
                     chart = rememberCartesianChart(
                         rememberLineCartesianLayer(),
-                        startAxis = VerticalAxis.rememberStart(),
+                        startAxis = VerticalAxis.rememberStart(valueFormatter = startFormatter),
                         bottomAxis = HorizontalAxis.rememberBottom(
                             valueFormatter = { _, value, _ ->
                                 dateFormat.format(Date((value * 3_600_000).toLong()))

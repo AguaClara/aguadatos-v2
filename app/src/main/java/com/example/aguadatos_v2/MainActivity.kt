@@ -43,6 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavType
@@ -186,8 +187,9 @@ class MainActivity : ComponentActivity() {
 
           //graphs route
           composable(route = "graphs"){
-            val viewModel: RecordViewModel = viewModel()
-            val graphData by viewModel.graphData.collectAsState()
+            val recordViewModel: RecordViewModel = viewModel()
+            val graphData by recordViewModel.graphData.collectAsStateWithLifecycle()
+
             Graph(
               graphData = graphData,
               onBackClick = {navController.popBackStack()},
