@@ -35,16 +35,18 @@ import com.example.aguadatos_v2.R
 import com.example.aguadatos_v2.ui.components.BottomNavigationBar
 import com.example.aguadatos_v2.ui.components.DataGraph
 import com.example.aguadatos_v2.ui.components.GraphButton
+import com.example.aguadatos_v2.data.GraphPoint
+
 
 
 @Preview(showBackground = true)
 @Composable
 fun PreviewGraphScreen() {
-    Graph({}, {}, {}, {})
+    Graph(emptyMap(), {}, {}, {}, {})
 }
 @Composable
 fun Graph (
-    // will make all of the graph functions soon
+    graphData: Map<String, List<GraphPoint>>,
     onBackClick: () -> Unit,
     onHomeClick: () -> Unit,
     onRecordsClick: () -> Unit,
@@ -200,11 +202,13 @@ fun Graph (
                     .fillMaxWidth()
             ) {
                 items(clickedButtons.size) { index ->
+                    val label = clickedButtons[index]
                     DataGraph(
-                        text = clickedButtons[index],
-                        onClick = {},
+                        text = label,
+                        points = graphData[label].orEmpty(),
                         modifier = Modifier.fillMaxWidth()
                     )
+
                     Spacer(modifier = Modifier.size(10.dp))
                 }
             }

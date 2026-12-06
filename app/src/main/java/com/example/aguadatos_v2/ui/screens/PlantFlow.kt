@@ -159,31 +159,27 @@ public fun PlantFlow(
             //submit button
             Button(
                 onClick = {
-                    val plantFlow = plantFlow.toFloat()
+                    val flow = plantFlow.toDoubleOrNull()
 
-                    onSubmitClick(
-                        PlantFlowSubmission(
+                    if (flow != null) {
+                        onSubmitClick(PlantFlowSubmission(
                             date = LocalDate.now().toString(),
-                            inflowRate = plantFlow.toString()
+                            inflowRate = plantFlow
+                        ))
+                        // submit to server
+                        dataViewModel.submitInflowEntry(
+                            plantID = UserSession.getPlantID(),
+                            operatorID = UserSession.getOperatorID(),
+                            inflowRate = flow.toFloat(),
+                            notes = "Test entry",
+                            onSuccess = {
+                                Log.d("Inflow", "Submit Successful")
+                            },
+                            onError = { error ->
+                                Log.e("Inflow", "Submit Failed: $error")
+                            }
                         )
-                    )
-
-                    // submit to server
-                    dataViewModel.submitInflowEntry(
-                        plantID = UserSession.getPlantID(),
-                        operatorID = UserSession.getOperatorID(),
-                        inflowRate = plantFlow,
-                        notes = "Test entry",
-                        onSuccess = {Log.d(
-                            "Inflow",
-                            "Submit Successful")
-                        },
-                        onError = { error ->
-                            Log.d("Inflow",
-                                "Submit Failed"
-                            )
-                        }
-                    )
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFF77AF87),

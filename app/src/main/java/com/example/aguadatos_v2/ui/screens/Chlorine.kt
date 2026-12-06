@@ -593,9 +593,11 @@ public fun Chlorine(
                                     value = targetChlorineDose,
                                     onValueChange = { targetChlorineDose = it },
                                     shape = RoundedCornerShape(8.dp),
-                                    colors = TextFieldDefaults.textFieldColors(
-                                        containerColor = Color.White,
-                                        focusedIndicatorColor = Color.Black
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedContainerColor = Color.White,
+                                        unfocusedContainerColor = Color.White,
+                                        disabledContainerColor = Color.White,
+                                        focusedBorderColor = Color.Black
                                     ),
                                     modifier = Modifier
                                         .width(80.dp)

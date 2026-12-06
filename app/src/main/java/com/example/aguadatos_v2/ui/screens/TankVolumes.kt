@@ -309,17 +309,29 @@ public fun TankVolumes(
                 //submit button
                 Button(
                     onClick = {
+                        val coagTank1 = coagulantTank1.toFloatOrNull()
+                        val coagTank2 = coagulantTank2.toFloatOrNull()
+                        val chlorTank1 = chlorineTank1.toFloatOrNull()
+                        val chlorTank2 = chlorineTank2.toFloatOrNull()
 
+                        if (
+                            coagTank1 == null ||
+                            coagTank2 == null ||
+                            chlorTank1 == null ||
+                            chlorTank2 == null
+                        ) {
+                            return@Button
+                        }
 
-                        onSubmitClick (TankVolumesSubmission(
+                        // Save to Room database
+                        onSubmitClick(TankVolumesSubmission(
                             date = LocalDate.now().toString(),
                             coagulantTank1 = coagulantTank1,
                             coagulantTank2 = coagulantTank2,
                             chlorineTank1 = chlorineTank1,
                             chlorineTank2 = chlorineTank2
-                        ))
-
-
+                        )
+                        )
 
                         //submit to server
                         dataViewModel.submitTankVolumesEntry(
@@ -342,7 +354,8 @@ public fun TankVolumes(
                                     "Submit Failed"
                                 )
                             }
-                        ) } ,
+                        )
+                    },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Color(0xFF77AF87),
                         contentColor = Color.White
